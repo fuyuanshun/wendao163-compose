@@ -15,12 +15,18 @@ python3 release/prepare.py \
 
 在新的 Compose 项目名和空卷上启动 `<本次新的工作目录>/kit/wendao163-compose`，为后台、登录和一线指定空闲端口。验证空服、角色工具和可达的游戏端口。客户端先用 7-Zip 测试全套分卷，再在 Windows 上使用 `Start-Client.cmd -ShowConnection` 核对配置并做实际登录。测试账号只建立在隔离项目中。
 
+### 1.63.5 起的回归检查
+
+后续构建请以 v1.63.5 或更新的已验证 ZIP 为基线。重新构建后台时，检查发货页能显示旧堆余量、单次上限和新增格数。用隔离角色连续发 94 块和 9 块天星石，应得到 99 块和 4 块。再检查跨堆进化、材料不足和重复提交。
+
+等三个服务都显示 `healthy`，核对未绑定和已绑定的管理员登录行为。复测普通战斗 60 秒、特殊玩法独立时限和动画提前确认，确认仍在等待真人或宠物指令时不会跳过操作。
+
 ## 上传和公开
 
 检查 README 和本次发布说明，提交并推送到 GitHub 的 `main`，然后运行下面的命令。先用 `--stage-only` 可只上传草稿。上传超时会单独重试该分卷，已核验的附件会在重试时复用。慢速网络可用 `--jobs 1` 逐卷上传。
 
 ```sh
-python3 release/publish.py --tag v1.63.3 --assets <本次工作目录>/dist --notes <本次发布说明.md>
+python3 release/publish.py --tag v1.63.5 --assets <本次工作目录>/dist --notes <本次发布说明.md>
 ```
 
 明确需要只留最新 Release 时再加 `--prune-older`。脚本会等新 Release 全部附件发布、摘要与公开下载链接均可核对后才清理先前 Release。Git 标签和历史提交可继续用于追踪。
